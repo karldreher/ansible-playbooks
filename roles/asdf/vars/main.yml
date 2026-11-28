@@ -17,3 +17,23 @@ asdf_plugins:
     version: 3.15.2
   - name: terraform
     version: 1.17.1
+
+# Headers and toolchain python-build needs to compile CPython on Debian.
+# Missing -dev packages silently drop stdlib modules (zlib, ssl, sqlite3).
+asdf_linux_build_packages:
+  - build-essential
+  - curl
+  - git
+  - libbz2-dev
+  - libffi-dev
+  - liblzma-dev
+  - libncursesw5-dev
+  - libreadline-dev
+  - libsqlite3-dev
+  - libssl-dev
+  - libxml2-dev
+  - libxmlsec1-dev
+  - libzstd-dev
+  - tk-dev
+  - xz-utils
+  - zlib1g-dev
