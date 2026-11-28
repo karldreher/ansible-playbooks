@@ -28,6 +28,16 @@
     create: true
     mode: "0644"
 
+- name: Install build dependencies for asdf plugins
+  # python-build compiles CPython from source; missing -dev headers silently drop
+  # stdlib modules (zlib, ssl, sqlite3), which then breaks ensurepip.
+  ansible.builtin.apt:
+    name: "{{ asdf_linux_build_packages }}"
+    state: present
+    update_cache: true
+  become: true
+  when: ansible_facts["os_family"] == "Debian"
+
 - name: Install and pin asdf plugins
   ansible.builtin.include_tasks: plugin.yml
   loop: "{{ asdf_plugins }}"
