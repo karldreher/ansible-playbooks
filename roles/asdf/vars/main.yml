@@ -7,18 +7,20 @@ asdf_linux_arch_map:
   x86_64: amd64
   aarch64: arm64
 
-# Plugins added by the role. Versions are not installed or pinned here;
-# choose them per project with `asdf install` / `.tool-versions`.
+# Plugins added by the role. Versions are chosen per project with
+# `asdf install` / `.tool-versions`.
 # `url` is optional and only needed for plugins outside the asdf registry.
+# `version` is optional: it installs and pins that version in ~/.tool-versions.
+# Only nodejs sets it, because the pi role needs node and npm outside any project.
 asdf_plugins:
   - name: godot
     url: https://github.com/mkungla/asdf-godot.git
   - name: golang
   - name: hugo
   - name: nodejs
+    version: 26.13.0
   - name: python
   - name: terraform
-  - name: uv
 
 # Headers and toolchain python-build needs to compile CPython on Debian.
 # Missing -dev packages silently drop stdlib modules (zlib, ssl, sqlite3).

@@ -11,3 +11,28 @@
   ansible.builtin.command: "asdf plugin add {{ asdf_plugin.name }} {{ asdf_plugin.url | default('') }}"
   when: asdf_plugin.name not in asdf_plugin_list.stdout_lines
   changed_when: true
+
+# Optional: a plugin entry with `version` is installed and pinned in
+# ~/.tool-versions, for tools other roles depend on outside any project.
+- name: "Get installed versions of {{ asdf_plugin.name }}"
+  ansible.builtin.command: "asdf list {{ asdf_plugin.name }}"
+  register: asdf_plugin_versions
+  failed_when: false
+  changed_when: false
+  when: asdf_plugin.version is defined
+
+- name: "Install asdf version of plugin {{ asdf_plugin.name }}"
+  ansible.builtin.command: "asdf install {{ asdf_plugin.name }} {{ asdf_plugin.version }}"
+  when:
+    - asdf_plugin.version is defined
+    - asdf_plugin.version not in (asdf_plugin_versions.stdout | regex_findall('[0-9][^\s*]*'))
+  changed_when: true
+
+- name: "Pin version in ~/.tool-versions for {{ asdf_plugin.name }}"
+  ansible.builtin.lineinfile:
+    path: "{{ ansible_facts['user_dir'] }}/.tool-versions"
+    regexp: "^{{ asdf_plugin.name }}\\s"
+    line: "{{ asdf_plugin.name }} {{ asdf_plugin.version }}"
+    create: true
+    mode: "0644"
+  when: asdf_plugin.version is defined

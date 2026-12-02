@@ -1,10 +1,10 @@
 # asdf
 
-This role installs [asdf](https://asdf-vm.com) and adds the plugins for the tools in regular use. It does not install or pin any tool versions.
+This role installs [asdf](https://asdf-vm.com) and adds the plugins for the tools in regular use. It pins one global version, `nodejs`, and leaves all other versions to each project.
 
 ## How to use `asdf`
 
-After the role runs, plugins exist but no versions are installed.
+After the role runs, plugins exist and only `nodejs` has a version installed.
 
 1. Find a version: `asdf list all golang`
 2. Install it: `asdf install golang 1.27.3`
@@ -19,7 +19,7 @@ If no version is set, asdf exits with `No version is set for command <tool>`.
 The role is *tolerant* by design: it makes asdf ready to use and leaves version choices to each project.
 
 - **Plugins only.** Each entry in `asdf_plugins` (see `vars/main.yml`) is added with `asdf plugin add` if it is not already present. Existing plugins are left alone. A plugin outside the asdf registry sets an optional `url` on its entry.
-- **No versions.** The role does not run `asdf install` and does not write `~/.tool-versions`. Projects choose their own versions with a `.tool-versions` file, and a global default can be set by hand when wanted.
+- **Versions only where required.** A plugin entry may set an optional `version`, which the role installs and pins in `~/.tool-versions`. Only `nodejs` sets one, because the `pi` role needs `node` and `npm` outside any project. All other tools have no global version: projects choose their own with a `.tool-versions` file, and a global default can be set by hand when wanted.
 - **Legacy version files are honored.** `~/.asdfrc` sets `legacy_version_file = yes`, so asdf also reads `.nvmrc`, `.python-version`, `.go-version`, and `.terraform-version`.
 
 ## Platforms
