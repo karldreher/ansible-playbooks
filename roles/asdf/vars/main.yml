@@ -11,6 +11,8 @@ asdf_linux_arch_map:
 asdf_plugins:
   - name: golang
     version: 1.27.3
+  - name: hugo
+    version: extended-0.165.0
   - name: nodejs
     version: 26.13.0
   - name: python
