@@ -16,7 +16,7 @@ If no version is set, asdf exits with `No version is set for command <tool>`.
 
 ## Posture
 
-The role is tolerant: it makes asdf ready to use and leaves version choices to each project.
+The role is *tolerant* by design: it makes asdf ready to use and leaves version choices to each project.
 
 - **Plugins only.** Each entry in `asdf_plugins` (see `vars/main.yml`) is added with `asdf plugin add` if it is not already present. Existing plugins are left alone. A plugin outside the asdf registry sets an optional `url` on its entry.
 - **No versions.** The role does not run `asdf install` and does not write `~/.tool-versions`. Projects choose their own versions with a `.tool-versions` file, and a global default can be set by hand when wanted.
