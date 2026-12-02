@@ -9,7 +9,10 @@ asdf_linux_arch_map:
 
 # Plugins added by the role. Versions are not installed or pinned here;
 # choose them per project with `asdf install` / `.tool-versions`.
+# `url` is optional and only needed for plugins outside the asdf registry.
 asdf_plugins:
+  - name: godot
+    url: https://github.com/mkungla/asdf-godot.git
   - name: golang
   - name: hugo
   - name: nodejs

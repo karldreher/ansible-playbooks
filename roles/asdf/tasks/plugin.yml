@@ -8,6 +8,6 @@
   changed_when: false
 
 - name: "Add asdf plugin {{ asdf_plugin.name }}"
-  ansible.builtin.command: "asdf plugin add {{ asdf_plugin.name }}"
+  ansible.builtin.command: "asdf plugin add {{ asdf_plugin.name }} {{ asdf_plugin.url | default('') }}"
   when: asdf_plugin.name not in asdf_plugin_list.stdout_lines
   changed_when: true
