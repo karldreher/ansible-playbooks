@@ -38,12 +38,12 @@
   become: true
   when: ansible_facts["os_family"] == "Debian"
 
-- name: Install and pin asdf plugins
+- name: Add asdf plugins
   ansible.builtin.include_tasks: plugin.yml
   loop: "{{ asdf_plugins }}"
   loop_control:
     loop_var: asdf_plugin
-    label: "{{ asdf_plugin.name }} {{ asdf_plugin.version }}"
+    label: "{{ asdf_plugin.name }}"
 
 - name: Upgrade asdf
   ansible.builtin.import_tasks: upgrade.yml
