@@ -7,18 +7,14 @@ asdf_linux_arch_map:
   x86_64: amd64
   aarch64: arm64
 
-# Plugins installed by the role and pinned globally in ~/.tool-versions.
+# Plugins added by the role. Versions are not installed or pinned here;
+# choose them per project with `asdf install` / `.tool-versions`.
 asdf_plugins:
   - name: golang
-    version: 1.27.3
   - name: hugo
-    version: extended-0.165.0
   - name: nodejs
-    version: 26.13.0
   - name: python
-    version: 3.15.2
   - name: terraform
-    version: 1.17.1
 
 # Headers and toolchain python-build needs to compile CPython on Debian.
 # Missing -dev packages silently drop stdlib modules (zlib, ssl, sqlite3).
