@@ -18,6 +18,7 @@ asdf_plugins:
   - name: nodejs
   - name: python
   - name: terraform
+  - name: uv
 
 # Headers and toolchain python-build needs to compile CPython on Debian.
 # Missing -dev packages silently drop stdlib modules (zlib, ssl, sqlite3).
