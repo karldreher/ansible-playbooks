@@ -45,6 +45,14 @@
     loop_var: asdf_plugin
     label: "{{ asdf_plugin.name }}"
 
+# TODO: remove once distributed. uv is installed outside asdf, so the plugin
+# added by an earlier version of this role is no longer needed.
+- name: Remove asdf plugin uv
+  ansible.builtin.command: asdf plugin remove uv
+  register: asdf_uv_plugin_remove
+  changed_when: asdf_uv_plugin_remove.rc == 0
+  failed_when: false
+
 - name: Upgrade asdf
   ansible.builtin.import_tasks: upgrade.yml
   tags: [upgrade, never]

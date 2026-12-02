@@ -21,7 +21,6 @@ asdf_plugins:
     version: 26.13.0
   - name: python
   - name: terraform
-  - name: uv
 
 # Headers and toolchain python-build needs to compile CPython on Debian.
 # Missing -dev packages silently drop stdlib modules (zlib, ssl, sqlite3).
