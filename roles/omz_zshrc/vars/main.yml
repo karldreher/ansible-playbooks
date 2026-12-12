@@ -1,8 +1,8 @@
 ---
 omz_zshrc_aliases:
   - alias: actup
-    command: bunx actions-up --style preserve
-    description: Update Actions versions in the current repo.
+    command: bunx actions-up --style sha
+    description: Update Actions versions in the current repo, pinned to commit hashes
 
   - alias: clone
     command: clone
